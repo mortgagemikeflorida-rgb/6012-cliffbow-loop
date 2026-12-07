@@ -457,6 +457,16 @@ p {
   box-shadow: var(--shadow-soft);
 }
 
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-link:hover,
+.card-link:focus-visible {
+  border-top-color: var(--accent);
+}
+
 .card h3 {
   margin: 12px 0 4px;
   font-size: 17px;
@@ -1175,6 +1185,214 @@ select:focus {
 
   .qr-card {
     width: min(100%, 420px);
+  }
+}
+
+.buydown-callout {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px 16px;
+  border: 1.5px solid var(--accent-light);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.buydown-callout p {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.buydown-callout .btn {
+  width: 100%;
+}
+
+.buydown {
+  padding-bottom: 48px;
+}
+
+.buydown-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 0 28px;
+  background: var(--frost);
+}
+
+.buydown-hero h1 {
+  max-width: 14ch;
+}
+
+.buydown-lead {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+.year-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year-steps li {
+  padding: 18px 16px 16px;
+  border-top: 2px solid var(--accent-light);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: var(--shadow-soft);
+}
+
+.year-kicker {
+  display: block;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.year-steps strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.year-steps p {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.step-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 12px;
+  height: 132px;
+  margin-top: 22px;
+}
+
+.step-bars div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  height: 100%;
+}
+
+.step-bars span {
+  display: block;
+  border-radius: 8px 8px 2px 2px;
+  background: linear-gradient(180deg, var(--accent-light), var(--accent));
+}
+
+.step-bars div:nth-child(1) span {
+  height: 36%;
+}
+
+.step-bars div:nth-child(2) span {
+  height: 64%;
+}
+
+.step-bars div:nth-child(3) span {
+  height: 100%;
+}
+
+.step-bars em {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose {
+  max-width: 62ch;
+}
+
+.prose p + p {
+  margin-top: 12px;
+}
+
+.know-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.know-list li {
+  padding-left: 16px;
+  border-left: 2px solid var(--accent-light);
+}
+
+.buydown-contact {
+  display: grid;
+  gap: 16px;
+  padding: 22px 18px;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.buydown-contact p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.buydown-contact .stack .btn {
+  width: 100%;
+}
+
+.back-link {
+  color: var(--accent-light);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.disclaimer {
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  background: var(--mist);
+  color: var(--text-ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.disclaimer p + p {
+  margin-top: 10px;
+}
+
+.disclaimer a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (min-width: 800px) {
+  .buydown-callout {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .buydown-callout .btn {
+    width: auto;
+  }
+
+  .year-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .buydown-contact {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+
+  .buydown-contact .stack {
+    min-width: 240px;
   }
 }
 

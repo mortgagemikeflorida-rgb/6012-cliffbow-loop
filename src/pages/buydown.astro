@@ -1,0 +1,212 @@
+---
+import "../styles/global.css";
+import { resolveImage } from "../lib/media";
+import {
+  ADDRESS_STREET,
+  LENDER_COMPANY,
+  LENDER_COMPANY_NMLS,
+  LENDER_HEADSHOT,
+  LENDER_NAME,
+  LENDER_NICKNAME,
+  LENDER_NMLS,
+  LENDER_PHONE_TEL,
+  LENDER_REGISTRATION_URL,
+  OG_IMAGE,
+  SITE_URL,
+} from "../config";
+
+const lenderPhoto = resolveImage(LENDER_HEADSHOT);
+const pageTitle = "How a 2-1 Buydown Works | 6012 Cliffbow Loop";
+const pageDescription =
+  "The seller of 6012 Cliffbow Loop is offering a seller-paid 2-1 buydown. See how the lower payments work for the first two years.";
+const pageUrl = `${SITE_URL}/buydown`;
+const flakes = Array.from({ length: 14 }, (_, i) => ({
+  x: `${(i * 15 + 6) % 100}%`,
+  d: `${12 + (i % 7)}s`,
+  delay: `${-i * 0.8}s`,
+  s: `${10 + (i % 4) * 4}px`,
+  o: (0.22 + (i % 3) * 0.08).toFixed(2),
+  drift: `${(i % 2 === 0 ? 1 : -1) * 14}px`,
+  g: ["❄", "❅", "❆"][i % 3],
+}));
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142735" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={OG_IMAGE} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={OG_IMAGE} />
+  </head>
+  <body>
+    <main class="buydown">
+      <header class="buydown-hero">
+        <div class="snow" aria-hidden="true">
+          {
+            flakes.map((flake) => (
+              <span
+                style={`--x:${flake.x};--d:${flake.d};--delay:${flake.delay};--s:${flake.s};--o:${flake.o};--drift:${flake.drift}`}
+              >
+                {flake.g}
+              </span>
+            ))
+          }
+        </div>
+        <div class="wrap">
+          <p class="eyebrow">Seller-paid incentive</p>
+          <h1>Lower payments for your first two years</h1>
+          <p class="buydown-lead">
+            The seller of {ADDRESS_STREET} is offering to pay for a 2-1 rate buydown. Here's how it works.
+          </p>
+        </div>
+      </header>
+
+      <section class="band band-frost">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>How it works</h2>
+          </div>
+          <ol class="year-steps">
+            <li>
+              <span class="year-kicker">Year 1</span>
+              <strong>2% below your rate</strong>
+              <p>Your lowest payment.</p>
+            </li>
+            <li>
+              <span class="year-kicker">Year 2</span>
+              <strong>1% below your rate</strong>
+              <p>Still lower than your full payment.</p>
+            </li>
+            <li>
+              <span class="year-kicker">Year 3 &amp; beyond</span>
+              <strong>Your regular rate</strong>
+              <p>Fixed for the rest of the loan. It never goes higher.</p>
+            </li>
+          </ol>
+          <div class="step-bars" aria-hidden="true">
+            <div>
+              <span></span>
+              <em>Year 1</em>
+            </div>
+            <div>
+              <span></span>
+              <em>Year 2</em>
+            </div>
+            <div>
+              <span></span>
+              <em>Year 3+</em>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-mist">
+        <div class="wrap prose">
+          <div class="section-head">
+            <h2>Who pays for it?</h2>
+          </div>
+          <p>
+            The seller does. The cost is paid at closing and held in an account that covers part of your payment
+            each month for the first two years. It's not a loan, and you never pay it back.
+          </p>
+        </div>
+      </section>
+
+      <section class="band band-frost">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Good to know</h2>
+          </div>
+          <ul class="know-list">
+            <li>
+              You still qualify at your regular rate, so the buydown makes the first two years easier but doesn't
+              change how much you can borrow.
+            </li>
+            <li>Your rate after year 2 is fixed. It won't adjust or go higher.</li>
+            <li>If you sell or refinance early, any unused buydown funds are typically applied in your favor.</li>
+            <li>
+              A buydown isn't the only way to use a seller credit. Ask how it compares with putting it toward closing
+              costs.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band band-frost">
+        <div class="wrap">
+          <article class="buydown-contact">
+            <img
+              class="headshot"
+              src={lenderPhoto}
+              alt={`Portrait of ${LENDER_NAME}, ${LENDER_NICKNAME}`}
+              width="84"
+              height="84"
+            />
+            <p>
+              Want to see what this could mean for your payment? {LENDER_NICKNAME} can walk you through it, at the
+              open house or anytime.
+            </p>
+            <div class="stack">
+              <a class="btn btn-primary" href={`tel:+1${LENDER_PHONE_TEL}`}>Call or text {LENDER_NICKNAME}</a>
+              {
+                LENDER_REGISTRATION_URL && (
+                  <a
+                    class="btn btn-ghost"
+                    href={LENDER_REGISTRATION_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Explore your financing options
+                  </a>
+                )
+              }
+              <a class="back-link" href="/">← Back to the open house page</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="band band-frost">
+        <div class="wrap">
+          <div class="disclaimer">
+            <p>
+              Seller-paid 2-1 buydown offered by the seller of {ADDRESS_STREET} and subject to the terms of the
+              purchase contract. Availability depends on the loan program, and the buydown must fit within the
+              program's seller concession limits. This page is for general information only and is not an offer or
+              commitment to lend. Rates, payments and terms vary based on credit, loan program, down payment and
+              market conditions, and are subject to change without notice. All loans are subject to credit approval
+              and underwriting. Contact your loan officer for your actual rate and payment.
+            </p>
+            <p>
+              {LENDER_NAME}, {LENDER_COMPANY} · NMLS #{LENDER_NMLS} · Company NMLS #{LENDER_COMPANY_NMLS} · Equal
+              Housing Lender
+            </p>
+            <p>
+              <a href="https://www.nmlsconsumeraccess.org">NMLS Consumer Access</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

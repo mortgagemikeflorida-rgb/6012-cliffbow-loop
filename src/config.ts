@@ -33,6 +33,8 @@ export const AGENT_LICENSE = "";
 export const AGENT_HEADSHOT = "/images/agent-headshot.svg";
 export const BROKERAGE_LOGO = "";
 
+export const BUYDOWN_ENABLED = true;
+
 export const FORMSPREE_ID = "REPLACE_WITH_FORMSPREE_ID";
 export const LENDER_REGISTRATION_URL =
   "https://mikemortgages.my1003app.com/agent/rachelrivera/register";
@@ -108,11 +110,18 @@ export const highlights = [
     title: "Fenced yard",
     detail: "Covered lanai, irrigation, and conservation just beyond the fence.",
   },
-  {
-    id: "washer",
-    title: "Washer and dryer stay",
-    detail: "Security system included, too.",
-  },
+  BUYDOWN_ENABLED
+    ? {
+        id: "buydown",
+        title: "Seller-paid 2-1 buydown",
+        detail: "Lower payments your first two years.",
+        href: "/buydown",
+      }
+    : {
+        id: "washer",
+        title: "Washer and dryer stay",
+        detail: "Security system included, too.",
+      },
   {
     id: "pool",
     title: "Pool, tot lot, dog park",

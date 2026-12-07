@@ -16,6 +16,7 @@ import {
   BEDS,
   BROKERAGE,
   BROKERAGE_LOGO,
+  BUYDOWN_ENABLED,
   CITY,
   COMMUNITY,
   detailRows,
@@ -202,13 +203,17 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
           </div>
           <div class="cards">
             {
-              highlights.map((item) => (
-                <article class="card reveal">
-                  <Icon name={item.id} />
-                  <h3>{item.title}</h3>
-                  <p>{item.detail}</p>
-                </article>
-              ))
+              highlights.map((item) => {
+                const href = "href" in item ? item.href : "";
+                const Tag = href ? "a" : "article";
+                return (
+                  <Tag class:list={["card", "reveal", href && "card-link"]} href={href || undefined}>
+                    <Icon name={item.id} />
+                    <h3>{item.title}</h3>
+                    <p>{item.detail}</p>
+                  </Tag>
+                );
+              })
             }
           </div>
         </div>
@@ -365,6 +370,14 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
             <p class="eyebrow">Financing</p>
             <h2>Questions about financing? Let's run the numbers.</h2>
           </div>
+          {
+            BUYDOWN_ENABLED && (
+              <aside class="buydown-callout reveal">
+                <p>Seller-paid 2-1 buydown available: lower payments in years 1 and 2.</p>
+                <a class="btn btn-primary" href="/buydown">See how it works</a>
+              </aside>
+            )
+          }
           <div class="finance-grid">
             <article class="finance-tile reveal">
               <Icon name="payment" />
