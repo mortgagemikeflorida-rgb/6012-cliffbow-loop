@@ -121,7 +121,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
     <a class="skip" href="#content">Skip to content</a>
     <header class="topbar" data-topbar>
       <p>{ADDRESS_STREET} · Sun Dec 13 · 2:30–4:30</p>
-      <a class="btn btn-primary" href="#lead-form">Sign in</a>
+      <a class="btn btn-primary" href="#signup">Sign in</a>
     </header>
 
     <main id="content">
@@ -149,7 +149,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
             <p class="intro">{INTRO_LINE}</p>
             <p class="price">{PRICE}</p>
             <div class="actions">
-              <a class="btn btn-primary" href="#lead-form">Get more details</a>
+              <a class="btn btn-primary" href="#signup">Get more details</a>
               <a class="btn btn-secondary" href="#gallery">View photos</a>
             </div>
           </div>
@@ -320,7 +320,8 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
             data-ready={formReady ? "yes" : "no"}
             novalidate
           >
-            <h2>Sign in &amp; get the details</h2>
+            <h2>Tell us you're coming</h2>
+            <p class="form-intro">We'll send the home details and follow up before Sunday.</p>
             <input type="hidden" name="_subject" value={`New open house lead — ${ADDRESS_STREET}`} />
             <input type="hidden" name="_cc" value={`${AGENT_EMAIL}, ${LENDER_EMAIL}`} />
             <div class="fields">
@@ -357,7 +358,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
                   <option>Not sure</option>
                 </select>
               </label>
-              <button class="btn btn-primary" type="submit">Sign in</button>
+              <button class="btn btn-primary" type="submit">Count me in</button>
             </div>
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -491,7 +492,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
 
     <div class="dock">
       <a class="btn btn-ghost" href={`tel:+1${AGENT_PHONE_TEL}`}>Call {AGENT_FIRST_NAME}</a>
-      <a class="btn btn-primary" href="#lead-form">Sign in</a>
+      <a class="btn btn-primary" href="#signup">Sign in</a>
     </div>
 
     <div class="lightbox" id="lightbox" hidden>

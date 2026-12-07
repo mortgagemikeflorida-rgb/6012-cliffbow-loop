@@ -685,11 +685,20 @@ p {
   box-shadow: var(--shadow-soft);
 }
 
+#signup {
+  scroll-margin-top: 84px;
+}
+
 .form-card h2 {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
   font-family: var(--font-sans);
   font-size: 28px;
   font-weight: 800;
+}
+
+.form-intro {
+  margin-bottom: 16px;
+  color: var(--text-muted);
 }
 
 .fields {
