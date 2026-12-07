@@ -12,6 +12,18 @@ import {
   LENDER_PHONE_TEL,
   LENDER_REGISTRATION_URL,
   OG_IMAGE,
+  PRICE,
+  SAMPLE_DOWN_AMOUNT,
+  SAMPLE_DOWN_PERCENT,
+  SAMPLE_FICO,
+  SAMPLE_LOAN_AMOUNT,
+  SAMPLE_NOTE_RATE,
+  SAMPLE_PI_YEAR1,
+  SAMPLE_PI_YEAR2,
+  SAMPLE_PI_YEAR3,
+  SAMPLE_TERM,
+  SAMPLE_YEAR1_RATE,
+  SAMPLE_YEAR2_RATE,
   SITE_URL,
 } from "../config";
 
@@ -86,21 +98,27 @@ const flakes = Array.from({ length: 14 }, (_, i) => ({
           <div class="section-head">
             <h2>How it works</h2>
           </div>
+          <p class="scenario">
+            Sample only · Conventional {SAMPLE_TERM} · {SAMPLE_NOTE_RATE} note rate · {SAMPLE_DOWN_PERCENT} down · {SAMPLE_FICO} FICO · principal and interest
+          </p>
           <ol class="year-steps">
             <li>
               <span class="year-kicker">Year 1</span>
-              <strong>2% below your rate</strong>
-              <p>Your lowest payment.</p>
+              <strong>{SAMPLE_YEAR1_RATE}</strong>
+              <p class="pi">{SAMPLE_PI_YEAR1}<span>/mo</span></p>
+              <p>2% below the note rate. Your lowest principal-and-interest payment.</p>
             </li>
             <li>
               <span class="year-kicker">Year 2</span>
-              <strong>1% below your rate</strong>
-              <p>Still lower than your full payment.</p>
+              <strong>{SAMPLE_YEAR2_RATE}</strong>
+              <p class="pi">{SAMPLE_PI_YEAR2}<span>/mo</span></p>
+              <p>1% below the note rate. Still principal and interest only.</p>
             </li>
             <li>
               <span class="year-kicker">Year 3 &amp; beyond</span>
-              <strong>Your regular rate</strong>
-              <p>Fixed for the rest of the loan. It never goes higher.</p>
+              <strong>{SAMPLE_NOTE_RATE}</strong>
+              <p class="pi">{SAMPLE_PI_YEAR3}<span>/mo</span></p>
+              <p>The note rate. Fixed for the rest of the loan. It never goes higher.</p>
             </li>
           </ol>
           <div class="step-bars" aria-hidden="true">
@@ -117,6 +135,9 @@ const flakes = Array.from({ length: 14 }, (_, i) => ({
               <em>Year 3+</em>
             </div>
           </div>
+          <p class="scenario-detail">
+            {PRICE} purchase price · {SAMPLE_DOWN_PERCENT} down ({SAMPLE_DOWN_AMOUNT}) · {SAMPLE_LOAN_AMOUNT} loan amount · {SAMPLE_TERM} conventional · {SAMPLE_FICO} FICO · primary residence. The note rate stays {SAMPLE_NOTE_RATE}. The seller's buydown lowers the principal-and-interest payment in years 1 and 2. You still qualify at {SAMPLE_NOTE_RATE}.
+          </p>
         </div>
       </section>
 
@@ -180,9 +201,9 @@ const flakes = Array.from({ length: 14 }, (_, i) => ({
                   </a>
                 )
               }
-              <a class="back-link" href="/">← Back to the open house page</a>
             </div>
           </article>
+          <p class="back-row"><a class="back-link" href="/">← Back to the open house page</a></p>
         </div>
       </section>
 
@@ -190,12 +211,32 @@ const flakes = Array.from({ length: 14 }, (_, i) => ({
         <div class="wrap">
           <div class="disclaimer">
             <p>
-              Seller-paid 2-1 buydown offered by the seller of {ADDRESS_STREET} and subject to the terms of the
-              purchase contract. Availability depends on the loan program, and the buydown must fit within the
-              program's seller concession limits. This page is for general information only and is not an offer or
-              commitment to lend. Rates, payments and terms vary based on credit, loan program, down payment and
-              market conditions, and are subject to change without notice. All loans are subject to credit approval
-              and underwriting. Contact your loan officer for your actual rate and payment.
+              Example only, for education. It is not a loan offer, a rate quote, an advertisement of credit terms
+              available to you, or a commitment to lend. The {SAMPLE_NOTE_RATE} figure is a sample conventional note
+              rate for a {SAMPLE_TERM} loan. It is not an annual percentage rate. An APR would be higher once points,
+              lender fees, and other finance charges are included, and it is not shown here.
+            </p>
+            <p>
+              The illustration assumes a {PRICE} purchase of {ADDRESS_STREET}, {SAMPLE_DOWN_PERCENT} down
+              ({SAMPLE_DOWN_AMOUNT}), a {SAMPLE_LOAN_AMOUNT} loan amount, a {SAMPLE_FICO} FICO score, and occupancy as
+              a primary residence. Payments of {SAMPLE_PI_YEAR1}, {SAMPLE_PI_YEAR2}, and {SAMPLE_PI_YEAR3} are
+              principal and interest only, rounded to the nearest dollar. They do not include property taxes,
+              homeowners insurance, flood insurance, HOA dues, or mortgage insurance. A conventional loan with
+              {SAMPLE_DOWN_PERCENT} down usually requires private mortgage insurance until there is enough equity, and
+              that premium would increase the monthly payment.
+            </p>
+            <p>
+              The seller-paid 2-1 buydown, if offered and accepted, is paid by the seller at closing and does not
+              change the note rate. The lower payments apply only in years 1 and 2. Borrowers are generally qualified
+              at the note rate, not the bought-down rate. The buydown must fit the loan program and that program's
+              seller-concession limits, and it is subject to the purchase contract. If you sell or refinance early,
+              treatment of any unused buydown funds depends on the investor and the loan documents.
+            </p>
+            <p>
+              Your rate, APR, and payment will differ based on credit, down payment, property type, occupancy, loan
+              program, points, and the market on the day you lock. Rates change without notice. All loans are subject
+              to credit approval and underwriting. Ask {LENDER_NICKNAME} for a Loan Estimate before you rely on any
+              number on this page.
             </p>
             <p>
               {LENDER_NAME}, {LENDER_COMPANY} · NMLS #{LENDER_NMLS} · Company NMLS #{LENDER_COMPANY_NMLS} · Equal

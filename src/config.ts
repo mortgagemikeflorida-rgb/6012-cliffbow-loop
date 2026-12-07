@@ -35,6 +35,19 @@ export const BROKERAGE_LOGO = "";
 
 export const BUYDOWN_ENABLED = true;
 
+/** Sample illustration only. Payments are principal and interest, rounded to the nearest dollar. */
+export const SAMPLE_NOTE_RATE = "7.25%";
+export const SAMPLE_YEAR1_RATE = "5.25%";
+export const SAMPLE_YEAR2_RATE = "6.25%";
+export const SAMPLE_DOWN_PERCENT = "5%";
+export const SAMPLE_DOWN_AMOUNT = "$19,250";
+export const SAMPLE_LOAN_AMOUNT = "$365,750";
+export const SAMPLE_FICO = "740";
+export const SAMPLE_TERM = "30-year fixed";
+export const SAMPLE_PI_YEAR1 = "$2,020";
+export const SAMPLE_PI_YEAR2 = "$2,252";
+export const SAMPLE_PI_YEAR3 = "$2,495";
+
 export const FORMSPREE_ID = "REPLACE_WITH_FORMSPREE_ID";
 export const LENDER_REGISTRATION_URL =
   "https://mikemortgages.my1003app.com/agent/rachelrivera/register";

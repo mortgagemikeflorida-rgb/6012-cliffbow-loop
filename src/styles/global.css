@@ -1105,7 +1105,7 @@ select:focus {
 
   .lead {
     grid-template-columns: 1fr 1fr;
-    align-items: stretch;
+    align-items: start;
   }
 
   .stack {
@@ -1264,6 +1264,47 @@ select:focus {
 .year-steps p {
   margin-top: 4px;
   color: var(--text-muted);
+}
+
+.year-steps .pi {
+  margin-top: 8px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.year-steps .pi span {
+  margin-left: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.scenario,
+.scenario-detail {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.scenario {
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+.scenario-detail {
+  max-width: 78ch;
+  margin: 18px 0 0;
+}
+
+.back-row {
+  margin: 14px 0 0;
+}
+
+.back-row .back-link {
+  color: var(--accent);
 }
 
 .step-bars {
