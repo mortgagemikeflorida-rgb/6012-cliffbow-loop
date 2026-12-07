@@ -1,8 +1,6 @@
 /**
  * TODO — values still waiting on real details. The page hides or replaces
  * each one until it is filled in:
- * - AGENT_LICENSE: empty, so the license line is hidden
- * - AGENT_HEADSHOT: SVG stand-in; swap for /images/agent-headshot.jpg
  * - BROKERAGE_LOGO: empty, so the brokerage name shows as text
  * - FORMSPREE_ID: still the placeholder, so the form does not send
  * - TITLE_COMPANY: empty, so the title section is hidden
@@ -29,8 +27,8 @@ export const BROKERAGE = "RE/MAX Premier Realty";
 export const AGENT_PHONE = "(407) 230-0235";
 export const AGENT_PHONE_TEL = "4072300235";
 export const AGENT_EMAIL = "riveraforeverhomes@gmail.com";
-export const AGENT_LICENSE = "";
-export const AGENT_HEADSHOT = "/images/agent-headshot.svg";
+export const AGENT_LICENSE = "SL3406593";
+export const AGENT_HEADSHOT = "/images/agent-headshot.jpg";
 export const BROKERAGE_LOGO = "";
 
 export const BUYDOWN_ENABLED = true;
