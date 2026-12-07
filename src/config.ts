@@ -5,11 +5,7 @@
  * - AGENT_HEADSHOT: SVG stand-in; swap for /images/agent-headshot.jpg
  * - BROKERAGE_LOGO: empty, so the brokerage name shows as text
  * - FORMSPREE_ID: still the placeholder, so the form does not send
- * - LENDER_REGISTRATION_URL: empty, so that button is hidden
  * - TITLE_COMPANY: empty, so the title section is hidden
- * - Listing photos: add exterior-front.jpg, kitchen.jpg, living-room.jpg,
- *   primary-suite.jpg, lanai.jpg, and community-pool.jpg in public/images/.
- *   Each room uses its .svg until the matching .jpg is there.
  */
 
 export const SITE_URL = "https://6012-cliffbow-loop.vercel.app";
@@ -38,7 +34,8 @@ export const AGENT_HEADSHOT = "/images/agent-headshot.svg";
 export const BROKERAGE_LOGO = "";
 
 export const FORMSPREE_ID = "REPLACE_WITH_FORMSPREE_ID";
-export const LENDER_REGISTRATION_URL = "";
+export const LENDER_REGISTRATION_URL =
+  "https://mikemortgages.my1003app.com/agent/rachelrivera/register";
 export const TITLE_COMPANY = "";
 
 export const LENDER_NAME = "Michael Garcia";
@@ -78,7 +75,7 @@ export const PAGE_TITLE =
 export const PAGE_DESCRIPTION =
   "Leesburg, Florida. Sunday, December 13, 2026, 2:30 PM–4:30 PM. 4 bed, 3 bath, 2,209 sq ft, Groves at Whitemarsh. Contact Rachel Rivera.";
 
-export const OG_IMAGE = `${SITE_URL}/images/og-share.jpg?v=1`;
+export const OG_IMAGE = `${SITE_URL}/images/og-share.jpg?v=2`;
 
 export const highlights = [
   {
@@ -125,34 +122,88 @@ export const highlights = [
 
 export const photos = [
   {
+    stem: "front-door",
+    label: "FRONT DOOR",
+    alt: "Red front door with a holiday wreath at 6012 Cliffbow Loop",
+    large: true,
+    plan: false,
+  },
+  {
     stem: "kitchen",
     label: "KITCHEN",
     alt: "Open kitchen with stone counters, a large island, and stainless appliances",
-    large: true,
+    large: false,
+    plan: false,
   },
   {
     stem: "living-room",
     label: "LIVING ROOM",
     alt: "Open living area connected to the kitchen and dining space",
     large: false,
+    plan: false,
+  },
+  {
+    stem: "dining",
+    label: "DINING",
+    alt: "Dining area beside the kitchen and sliders to the lanai",
+    large: false,
+    plan: false,
   },
   {
     stem: "primary-suite",
     label: "PRIMARY SUITE",
-    alt: "Primary suite with space for a walk-in closet and an en suite bath",
+    alt: "Primary suite with a walk-in closet and an en suite bath",
     large: false,
+    plan: false,
+  },
+  {
+    stem: "primary-bath",
+    label: "PRIMARY BATH",
+    alt: "Primary bath with a walk-in shower and double vanity",
+    large: false,
+    plan: false,
+  },
+  {
+    stem: "second-suite",
+    label: "SECOND SUITE",
+    alt: "Second primary suite with its own bath and walk-in closet",
+    large: false,
+    plan: false,
   },
   {
     stem: "lanai",
     label: "LANAI",
-    alt: "Covered lanai and vinyl-fenced yard backing to conservation",
+    alt: "Covered lanai looking out to the fenced yard",
     large: false,
+    plan: false,
+  },
+  {
+    stem: "backyard",
+    label: "BACKYARD",
+    alt: "Vinyl-fenced backyard with a swing set, backing to conservation",
+    large: false,
+    plan: false,
   },
   {
     stem: "community-pool",
     label: "COMMUNITY POOL",
-    alt: "Community pool with cabanas at Groves at Whitemarsh",
+    alt: "Community pool at Groves at Whitemarsh",
     large: false,
+    plan: false,
+  },
+  {
+    stem: "tot-lot",
+    label: "TOT LOT",
+    alt: "Community playground and green space at Groves at Whitemarsh",
+    large: false,
+    plan: false,
+  },
+  {
+    stem: "floor-plan",
+    label: "FLOOR PLAN",
+    alt: "Floor plan showing four bedrooms and two primary suites",
+    large: false,
+    plan: true,
   },
 ] as const;
 

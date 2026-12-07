@@ -35,6 +35,7 @@ import {
   LENDER_LOGO,
   LENDER_NAME,
   LENDER_NICKNAME,
+  MLS,
   LENDER_NMLS,
   LENDER_PHONE,
   LENDER_PHONE_TEL,
@@ -62,13 +63,24 @@ const lenderPhoto = resolveImage(LENDER_HEADSHOT);
 const lenderLogo = resolveImage(LENDER_LOGO);
 const brokerageLogo = BROKERAGE_LOGO ? resolveImage(BROKERAGE_LOGO) : "";
 const formReady = FORMSPREE_ID !== "REPLACE_WITH_FORMSPREE_ID";
-const flakes = Array.from({ length: 10 }, (_, i) => ({
-  x: `${(i * 9 + 4) % 100}%`,
-  d: `${14 + (i % 6)}s`,
-  delay: `${-i * 1.4}s`,
-  s: `${10 + (i % 4) * 4}px`,
-  o: `${0.16 + (i % 3) * 0.06}`,
-}));
+const glyphs = ["❄", "❅", "❆"];
+function makeFlakes(count: number, seed = 0) {
+  return Array.from({ length: count }, (_, n) => {
+    const i = n + seed;
+    return {
+      x: `${(i * 13 + 5) % 100}%`,
+      d: `${11 + (i % 10)}s`,
+      delay: `${-i * 0.65}s`,
+      s: `${9 + (i % 6) * 5}px`,
+      o: (0.28 + (i % 4) * 0.1).toFixed(2),
+      drift: `${(i % 2 === 0 ? 1 : -1) * (10 + (i % 5) * 6)}px`,
+      g: glyphs[i % glyphs.length],
+      ice: i % 5 === 0,
+    };
+  });
+}
+const flakes = makeFlakes(26);
+const galleryFlakes = makeFlakes(18, 9);
 const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
 ---
 
@@ -117,9 +129,10 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
           {
             flakes.map((flake) => (
               <span
-                style={`--x:${flake.x};--d:${flake.d};--delay:${flake.delay};--s:${flake.s};--o:${flake.o}`}
+                class:list={[flake.ice && "flake-ice"]}
+                style={`--x:${flake.x};--d:${flake.d};--delay:${flake.delay};--s:${flake.s};--o:${flake.o};--drift:${flake.drift}`}
               >
-                ❄
+                {flake.g}
               </span>
             ))
           }
@@ -154,7 +167,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
         </div>
       </section>
 
-      <div class="divider" aria-hidden="true"><span>❄</span></div>
+      <div class="divider" aria-hidden="true"><span>❅ ❄ ❆</span></div>
 
       <section class="band band-mist">
         <div class="wrap">
@@ -180,7 +193,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
         </div>
       </section>
 
-      <div class="divider" aria-hidden="true"><span>❄</span></div>
+      <div class="divider" aria-hidden="true"><span>❅ ❄ ❆</span></div>
 
       <section class="band band-frost">
         <div class="wrap">
@@ -201,18 +214,31 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
         </div>
       </section>
 
-      <div class="divider" aria-hidden="true"><span>❄</span></div>
+      <div class="divider" aria-hidden="true"><span>❅ ❄ ❆</span></div>
 
-      <section class="band band-mist" id="gallery">
+      <section class="band band-mist gallery-band" id="gallery">
+        <div class="snow" aria-hidden="true">
+          {
+            galleryFlakes.map((flake) => (
+              <span
+                class:list={[flake.ice && "flake-ice"]}
+                style={`--x:${flake.x};--d:${flake.d};--delay:${flake.delay};--s:${flake.s};--o:${flake.o};--drift:${flake.drift}`}
+              >
+                {flake.g}
+              </span>
+            ))
+          }
+        </div>
         <div class="wrap">
           <div class="section-head reveal">
+            <p class="eyebrow">❄ Listing photos ❄</p>
             <h2>Take a look inside</h2>
           </div>
           <div class="bento">
             {
               gallery.map((photo, index) => (
                 <button
-                  class:list={["tile", photo.large && "tile-large"]}
+                  class:list={["tile", photo.large && "tile-large", photo.plan && "tile-plan"]}
                   type="button"
                   data-gallery
                   data-index={index}
@@ -220,14 +246,16 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
                   data-alt={photo.alt}
                 >
                   <img src={photo.src} alt={photo.alt} />
+                  <span class="tile-cap">{photo.label}</span>
                 </button>
               ))
             }
           </div>
+          <p class="gallery-note">Listing photos · MLS #{MLS}</p>
         </div>
       </section>
 
-      <div class="divider" aria-hidden="true"><span>❄</span></div>
+      <div class="divider" aria-hidden="true"><span>❅ ❄ ❆</span></div>
 
       <section class="band band-mist">
         <div class="wrap">
@@ -247,7 +275,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
         </div>
       </section>
 
-      <div class="divider" aria-hidden="true"><span>❄</span></div>
+      <div class="divider" aria-hidden="true"><span>❅ ❄ ❆</span></div>
 
       <section class="band band-frost" id="lead-form">
         <div class="wrap lead">
@@ -377,7 +405,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Explore your financing options
+                    Start your application
                   </a>
                 )
               }

@@ -343,12 +343,16 @@ p {
   animation: fall var(--d) linear var(--delay) infinite;
 }
 
+.snow span.flake-ice {
+  color: #ffffff;
+}
+
 @keyframes fall {
   0% {
-    transform: translate3d(0, -10vh, 0);
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
   }
   100% {
-    transform: translate3d(12px, 115vh, 0);
+    transform: translate3d(var(--drift, 16px), 120vh, 0) rotate(200deg);
   }
 }
 
@@ -474,35 +478,104 @@ p {
   height: 28px;
 }
 
+.gallery-band {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-band .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-note {
+  margin: 18px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
 .bento {
   display: grid;
-  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 16px;
+  align-items: start;
 }
 
 .tile {
   position: relative;
   display: block;
-  width: 100%;
-  min-height: 210px;
+  width: auto;
+  min-height: 0;
+  margin: 0 12px 12px 0;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--ink);
+  background: transparent;
   cursor: pointer;
 }
 
+.tile::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 10px;
+  right: -10px;
+  bottom: -10px;
+  left: 10px;
+  border: 1.5px solid var(--accent-light);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
 .tile img {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  height: 100%;
-  min-height: 210px;
+  height: 148px;
+  min-height: 0;
   object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-deep);
   transition: transform 0.45s ease;
+}
+
+.tile-large {
+  grid-column: 1 / -1;
+}
+
+.tile-large img {
+  height: 220px;
+}
+
+.tile-plan img {
+  object-fit: contain;
+  background: var(--white);
+}
+
+.tile-cap {
+  position: absolute;
+  z-index: 2;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 4px 8px;
+  overflow: hidden;
+  border: 1px solid var(--accent-light);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .tile:hover img,
 .tile:focus-visible img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .details {
@@ -965,20 +1038,21 @@ select:focus {
   }
 
   .bento {
-    grid-template-columns: 1.45fr 1fr 1fr;
-    grid-template-rows: 230px 230px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 22px;
   }
 
   .tile-large {
-    grid-row: 1 / span 2;
-    grid-column: 1;
-    min-height: 0;
+    grid-column: span 2;
   }
 
   .tile img,
-  .tile {
-    min-height: 0;
-    height: 100%;
+  .tile-large img {
+    height: 230px;
+  }
+
+  .tile-large img {
+    height: 280px;
   }
 
   .details div {
