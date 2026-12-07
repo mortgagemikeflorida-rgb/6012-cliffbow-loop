@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Michael Garcia">
+  <rect width="400" height="400" fill="#142735"/>
+  <circle cx="200" cy="200" r="156" fill="none" stroke="#c9a96e" stroke-width="4"/>
+  <circle cx="200" cy="200" r="146" fill="#1f3a4d"/>
+  <text x="200" y="226" text-anchor="middle" fill="#c9a96e" font-family="Playfair Display, Georgia, serif" font-size="92" font-weight="700">MG</text>
+</svg>

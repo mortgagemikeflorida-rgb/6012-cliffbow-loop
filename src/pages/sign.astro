@@ -1,0 +1,78 @@
+---
+import "../styles/global.css";
+import {
+  ADDRESS_STREET,
+  AGENT_NAME,
+  BROKERAGE,
+  CITY,
+  EVENT_DATE,
+  EVENT_DAY,
+  EVENT_TIME,
+  STATE,
+} from "../config";
+
+const [streetNumber, ...streetRest] = ADDRESS_STREET.split(" ");
+const streetName = streetRest.join(" ");
+const flakes = Array.from({ length: 8 }, (_, i) => ({
+  x: `${(i * 13 + 6) % 100}%`,
+  d: `${16 + (i % 5)}s`,
+  delay: `${-i * 1.7}s`,
+  s: `${12 + (i % 3) * 5}px`,
+  o: "0.12",
+}));
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#142735" />
+    <title>6012 Cliffbow Loop — Sign in</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="sign-body">
+    <main class="sign">
+      <div class="snow" aria-hidden="true">
+        {
+          flakes.map((flake) => (
+            <span
+              style={`--x:${flake.x};--d:${flake.d};--delay:${flake.delay};--s:${flake.s};--o:${flake.o}`}
+            >
+              ❄
+            </span>
+          ))
+        }
+      </div>
+      <div class="sign-qr">
+        <div class="qr-card">
+          <img
+            src="/images/cliffbow-loop-qr.png"
+            width="1024"
+            height="1024"
+            alt="QR code for the 6012 Cliffbow Loop open house page"
+          />
+        </div>
+        <p class="qr-caption">Point your camera here</p>
+      </div>
+      <div class="sign-copy">
+        <p class="sign-kicker">HOLIDAY OPEN HOUSE</p>
+        <h1 class="sign-address">
+          <span>{streetNumber}</span>
+          <span>{streetName}</span>
+        </h1>
+        <p class="sign-city">{CITY}, {STATE === "FL" ? "Florida" : STATE}</p>
+        <p class="sign-when">{EVENT_DAY}, {EVENT_DATE}</p>
+        <p class="sign-when">{EVENT_TIME}</p>
+        <p class="sign-host">Hosted by {AGENT_NAME} · {BROKERAGE}</p>
+        <p class="sign-hint">Scan with your phone to save this page or leave your info.</p>
+      </div>
+    </main>
+  </body>
+</html>
