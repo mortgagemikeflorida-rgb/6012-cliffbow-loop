@@ -749,6 +749,16 @@ select:focus {
 
 .status.ok {
   color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.form-card.is-sent .fields,
+.form-card.is-sent h2,
+.form-card.is-sent .form-intro {
+  display: none;
 }
 
 .status.err {

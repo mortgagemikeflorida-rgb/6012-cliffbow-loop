@@ -600,8 +600,10 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
           });
           if (!response.ok) throw new Error("Formspree rejected the request");
           form.reset();
+          form.classList.add("is-sent");
           status.className = "status ok";
-          status.textContent = "Rachel will get in touch with you soon! Happy Holidays!";
+          status.textContent =
+            "Thank you for sharing your info. Rachel will follow up soon. Happy holidays!";
         } catch {
           status.className = "status err";
           status.textContent = "Something went wrong. Please call or email directly.";
