@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "engines": {
-    "node": ">=22.23.4"
+    "node": ">=20"
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1 --port 3847",
