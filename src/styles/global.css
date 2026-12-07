@@ -68,6 +68,7 @@ h1 {
   font-size: 40px;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h2 {
@@ -87,13 +88,18 @@ p {
   margin-inline: auto;
 }
 
+.keep {
+  white-space: nowrap;
+}
+
 .eyebrow {
   margin: 0 0 12px;
   color: var(--accent);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .muted {
@@ -992,27 +998,27 @@ select:focus {
   position: relative;
   z-index: 1;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .sign-kicker {
   margin: 0 0 8px;
   color: var(--accent-light);
-  font-size: 2rem;
+  font-size: clamp(1.15rem, 5.4cqi, 2rem);
   font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .sign-address {
   margin: 0;
   color: var(--accent);
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  line-height: 0.92;
+  font-size: clamp(1.85rem, 8.2cqi, 4.6rem);
+  line-height: 1.02;
+  white-space: nowrap;
   text-shadow: 0 0 24px rgba(184, 103, 58, 0.35);
-}
-
-.sign-address span {
-  display: block;
 }
 
 .sign-city {
@@ -1030,7 +1036,8 @@ select:focus {
 .sign-host {
   margin-top: 10px;
   color: var(--accent-light);
-  font-size: 1rem;
+  font-size: clamp(0.95rem, 3.4cqi, 1.15rem);
+  text-wrap: balance;
 }
 
 .sign-hint {

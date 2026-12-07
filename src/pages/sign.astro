@@ -11,8 +11,6 @@ import {
   STATE,
 } from "../config";
 
-const [streetNumber, ...streetRest] = ADDRESS_STREET.split(" ");
-const streetName = streetRest.join(" ");
 const flakes = Array.from({ length: 8 }, (_, i) => ({
   x: `${(i * 13 + 6) % 100}%`,
   d: `${16 + (i % 5)}s`,
@@ -62,15 +60,12 @@ const flakes = Array.from({ length: 8 }, (_, i) => ({
         <p class="qr-caption">Point your camera here</p>
       </div>
       <div class="sign-copy">
-        <p class="sign-kicker">HOLIDAY OPEN HOUSE</p>
-        <h1 class="sign-address">
-          <span>{streetNumber}</span>
-          <span>{streetName}</span>
-        </h1>
+        <p class="sign-kicker">Holiday <span class="keep">open house</span></p>
+        <h1 class="sign-address">{ADDRESS_STREET}</h1>
         <p class="sign-city">{CITY}, {STATE === "FL" ? "Florida" : STATE}</p>
-        <p class="sign-when">{EVENT_DAY}, {EVENT_DATE}</p>
-        <p class="sign-when">{EVENT_TIME}</p>
-        <p class="sign-host">Hosted by {AGENT_NAME} · {BROKERAGE}</p>
+        <p class="sign-when"><span class="keep">{EVENT_DAY}, {EVENT_DATE}</span></p>
+        <p class="sign-when"><span class="keep">{EVENT_TIME}</span></p>
+        <p class="sign-host"><span class="keep">Hosted by {AGENT_NAME} ·</span> <span class="keep">{BROKERAGE}</span></p>
         <p class="sign-hint">Scan with your phone to save this page or leave your info.</p>
       </div>
     </main>
