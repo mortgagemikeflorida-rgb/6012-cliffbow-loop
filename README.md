@@ -27,10 +27,14 @@ In `src/config.ts`:
 
 ## Deploy on Vercel
 
-1. Push this project to GitHub.
-2. In Vercel, choose Add New → Project → Import the repository → Deploy.
-3. Leave the framework as Astro. The build command is `npm run build` and the output is `dist`.
+The live name is the address: **6012-cliffbow-loop**. The QR code, share card, and page links already point at https://6012-cliffbow-loop.vercel.app. That address only works after the Vercel project is created with that exact name.
 
-After it is live, paste the site URL into Facebook’s Sharing Debugger and scrape it again if the share card looks stale. Bump `?v=1` on the image in `src/config.ts` when the card changes.
+1. Put this project on GitHub. Name the repository `6012-cliffbow-loop`.
+2. In Vercel, choose Add New → Project → Import that repository.
+3. Before you deploy, set the project name to `6012-cliffbow-loop`. Do not leave a random suffix. That name is the site address.
+4. Framework is Astro. Build command is `npm run build`. Output directory is `dist`.
+5. Deploy.
+
+After it is live, paste https://6012-cliffbow-loop.vercel.app into Facebook’s Sharing Debugger and scrape it. If you change the share card later, bump `?v=1` on the image in `src/config.ts`, push, and scrape again.
 
 On the iPad, open `/sign`, then Share → Add to Home Screen.

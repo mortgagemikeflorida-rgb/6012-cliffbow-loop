@@ -12,7 +12,7 @@
  *   Each room uses its .svg until the matching .jpg is there.
  */
 
-export const SITE_URL = "https://cliffbow-loop-open-house.vercel.app";
+export const SITE_URL = "https://6012-cliffbow-loop.vercel.app";
 
 export const ADDRESS_STREET = "6012 Cliffbow Loop";
 export const CITY = "Leesburg";
