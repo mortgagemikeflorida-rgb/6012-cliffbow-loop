@@ -320,8 +320,8 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
             data-ready={formReady ? "yes" : "no"}
             novalidate
           >
-            <h2>Tell us you're coming</h2>
-            <p class="form-intro">We'll send the home details and follow up before Sunday.</p>
+            <h2>Share your info with us</h2>
+            <p class="form-intro">Before you arrive, or while you're here. We'll follow up with the details.</p>
             <input type="hidden" name="_subject" value={`New open house lead — ${ADDRESS_STREET}`} />
             <input type="hidden" name="_cc" value={`${AGENT_EMAIL}, ${LENDER_EMAIL}`} />
             <div class="fields">
@@ -358,7 +358,7 @@ const fullAddress = `${ADDRESS_STREET}, ${CITY}, ${STATE} ${ZIP}`;
                   <option>Not sure</option>
                 </select>
               </label>
-              <button class="btn btn-primary" type="submit">Count me in</button>
+              <button class="btn btn-primary" type="submit">Submit</button>
             </div>
             <p class="status" id="form-status" role="status" aria-live="polite"></p>
           </form>
