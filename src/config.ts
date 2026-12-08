@@ -35,10 +35,21 @@ export const BROKERAGE_LOGO = "";
 
 export const BUYDOWN_ENABLED = true;
 
-/** Sample illustration only. Payments are principal and interest, rounded to the nearest dollar. */
+/**
+ * Sample illustration only. Payments are principal and interest, rounded to the nearest dollar.
+ * SAMPLE_APR is calculated for this example only: the 7.25% note rate, 0 points, no lender fees
+ * in the finance charge, and $168 a month of estimated mortgage insurance (0.55% of the loan
+ * amount per year) for 144 months, then none. The seller buydown is not treated as a borrower
+ * finance charge. The APR uses the note-rate payment, not the lower payments in years 1 and 2.
+ */
 export const SAMPLE_NOTE_RATE = "7.25%";
 export const SAMPLE_YEAR1_RATE = "5.25%";
 export const SAMPLE_YEAR2_RATE = "6.25%";
+export const SAMPLE_APR = "7.699%";
+export const SAMPLE_POINTS = "0";
+export const SAMPLE_MI_ANNUAL = "0.55%";
+export const SAMPLE_MI_MONTHLY = "$168";
+export const SAMPLE_MI_YEARS = "12";
 export const SAMPLE_DOWN_PERCENT = "5%";
 export const SAMPLE_DOWN_AMOUNT = "$19,250";
 export const SAMPLE_LOAN_AMOUNT = "$365,750";

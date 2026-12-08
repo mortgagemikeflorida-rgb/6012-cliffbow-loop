@@ -13,11 +13,16 @@ import {
   LENDER_REGISTRATION_URL,
   OG_IMAGE,
   PRICE,
+  SAMPLE_APR,
   SAMPLE_DOWN_AMOUNT,
   SAMPLE_DOWN_PERCENT,
   SAMPLE_FICO,
   SAMPLE_LOAN_AMOUNT,
+  SAMPLE_MI_ANNUAL,
+  SAMPLE_MI_MONTHLY,
+  SAMPLE_MI_YEARS,
   SAMPLE_NOTE_RATE,
+  SAMPLE_POINTS,
   SAMPLE_PI_YEAR1,
   SAMPLE_PI_YEAR2,
   SAMPLE_PI_YEAR3,
@@ -99,26 +104,32 @@ const flakes = Array.from({ length: 14 }, (_, i) => ({
             <h2>How it works</h2>
           </div>
           <p class="scenario">
-            Sample only · Conventional {SAMPLE_TERM} · {SAMPLE_NOTE_RATE} note rate · {SAMPLE_DOWN_PERCENT} down · {SAMPLE_FICO} FICO · principal and interest
+            Sample only · Conventional {SAMPLE_TERM} · {SAMPLE_NOTE_RATE} note rate · {SAMPLE_POINTS} points · {SAMPLE_DOWN_PERCENT} down · {SAMPLE_FICO} FICO
           </p>
+          <div class="apr-callout">
+            <p class="apr-figure">{SAMPLE_APR} <span>APR</span></p>
+            <p>
+              Sample annual percentage rate for this example. The percentages in each year are payment rates, not APRs.
+            </p>
+          </div>
           <ol class="year-steps">
             <li>
               <span class="year-kicker">Year 1</span>
-              <strong>{SAMPLE_YEAR1_RATE}</strong>
+              <p class="pay-rate">{SAMPLE_YEAR1_RATE} payment rate</p>
               <p class="pi">{SAMPLE_PI_YEAR1}<span>/mo</span></p>
               <p>2% below the note rate. Your lowest principal-and-interest payment.</p>
             </li>
             <li>
               <span class="year-kicker">Year 2</span>
-              <strong>{SAMPLE_YEAR2_RATE}</strong>
+              <p class="pay-rate">{SAMPLE_YEAR2_RATE} payment rate</p>
               <p class="pi">{SAMPLE_PI_YEAR2}<span>/mo</span></p>
               <p>1% below the note rate. Still principal and interest only.</p>
             </li>
             <li>
               <span class="year-kicker">Year 3 &amp; beyond</span>
-              <strong>{SAMPLE_NOTE_RATE}</strong>
+              <p class="pay-rate">{SAMPLE_NOTE_RATE} note rate</p>
               <p class="pi">{SAMPLE_PI_YEAR3}<span>/mo</span></p>
-              <p>The note rate. Fixed for the rest of the loan. It never goes higher.</p>
+              <p>Fixed for the rest of the loan. It never goes higher.</p>
             </li>
           </ol>
           <div class="step-bars" aria-hidden="true">
@@ -211,19 +222,24 @@ const flakes = Array.from({ length: 14 }, (_, i) => ({
         <div class="wrap">
           <div class="disclaimer">
             <p>
-              Example only, for education. It is not a loan offer, a rate quote, an advertisement of credit terms
-              available to you, or a commitment to lend. The {SAMPLE_NOTE_RATE} figure is a sample conventional note
-              rate for a {SAMPLE_TERM} loan. It is not an annual percentage rate. An APR would be higher once points,
-              lender fees, and other finance charges are included, and it is not shown here.
+              Example only, for education. It is not a loan offer, a rate quote, or a commitment to lend. The sample
+              annual percentage rate is {SAMPLE_APR}. It is calculated from a {SAMPLE_NOTE_RATE} note rate on a
+              {SAMPLE_TERM} conventional loan, with {SAMPLE_POINTS} discount points and no lender fees treated as
+              finance charges in this example, plus estimated mortgage insurance of {SAMPLE_MI_ANNUAL} of the loan
+              amount per year ({SAMPLE_MI_MONTHLY} a month) for {SAMPLE_MI_YEARS} years, then none. That insurance
+              figure is an assumption so the example can show an APR. It is not a mortgage insurance quote. The
+              seller-paid buydown is not included as a borrower finance charge. The APR uses the note-rate principal
+              and interest, not the lower payments in years 1 and 2, because the borrower remains responsible for the
+              full note payment if buydown funds are not available.
             </p>
             <p>
               The illustration assumes a {PRICE} purchase of {ADDRESS_STREET}, {SAMPLE_DOWN_PERCENT} down
               ({SAMPLE_DOWN_AMOUNT}), a {SAMPLE_LOAN_AMOUNT} loan amount, a {SAMPLE_FICO} FICO score, and occupancy as
               a primary residence. Payments of {SAMPLE_PI_YEAR1}, {SAMPLE_PI_YEAR2}, and {SAMPLE_PI_YEAR3} are
-              principal and interest only, rounded to the nearest dollar. They do not include property taxes,
-              homeowners insurance, flood insurance, HOA dues, or mortgage insurance. A conventional loan with
-              {SAMPLE_DOWN_PERCENT} down usually requires private mortgage insurance until there is enough equity, and
-              that premium would increase the monthly payment.
+              principal and interest only, rounded to the nearest dollar. They do not include the estimated mortgage
+              insurance above, property taxes, homeowners insurance, flood insurance, or HOA dues. A conventional loan
+              with {SAMPLE_DOWN_PERCENT} down usually requires private mortgage insurance until there is enough
+              equity, and the premium on a real loan will differ and will increase the monthly payment.
             </p>
             <p>
               The seller-paid 2-1 buydown, if offered and accepted, is paid by the seller at closing and does not

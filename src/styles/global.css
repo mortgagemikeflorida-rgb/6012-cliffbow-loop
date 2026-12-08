@@ -1319,6 +1319,43 @@ select:focus {
   font-size: 14px;
 }
 
+.apr-callout {
+  margin: 0 0 16px;
+  padding: 18px 16px;
+  border-radius: var(--radius-md);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.apr-figure {
+  margin: 0;
+  color: var(--accent-light);
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.apr-figure span {
+  margin-left: 4px;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+}
+
+.apr-callout p + p {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14px;
+}
+
+.pay-rate {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .scenario {
   margin: 0 0 16px;
   font-weight: 700;
