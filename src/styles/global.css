@@ -1137,6 +1137,10 @@ select:focus {
   .stack {
     flex-direction: row;
   }
+
+  .agent-card .stack {
+    flex-direction: column;
+  }
 }
 
 @media (min-width: 1100px) {
